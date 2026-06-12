@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://bojlm46ha7m4x"]
+
+[ext_resource type="Script" uid="uid://iyixidpf3wpa" path="res://ctrlenemy.gd" id="1_hbwtw"]
+[ext_resource type="Texture2D" uid="uid://ditnc81xjo85s" path="res://imagenes/enemigos/New Piskel (5) (1).png" id="2_q2h73"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pw0vb"]
+atlas = ExtResource("2_q2h73")
+region = Rect2(70, 70, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nyjvj"]
+atlas = ExtResource("2_q2h73")
+region = Rect2(0, 140, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4lsqg"]
+atlas = ExtResource("2_q2h73")
+region = Rect2(0, 70, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_edavc"]
+atlas = ExtResource("2_q2h73")
+region = Rect2(0, 0, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_icab4"]
+atlas = ExtResource("2_q2h73")
+region = Rect2(70, 0, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_npimb"]
+atlas = ExtResource("2_q2h73")
+region = Rect2(0, 70, 70, 70)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_q2h73"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pw0vb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nyjvj")
+}],
+"loop": true,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4lsqg")
+}],
+"loop": true,
+"name": &"hit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_edavc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_icab4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_npimb")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_b3050"]
+height = 44.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fpuwb"]
+height = 38.0
+
+[node name="Enemy" type="CharacterBody2D" unique_id=1479091994]
+script = ExtResource("1_hbwtw")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2145900048]
+sprite_frames = SubResource("SpriteFrames_q2h73")
+animation = &"hit"
+frame_progress = 0.19769268
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1298768696]
+position = Vector2(-2, -5)
+shape = SubResource("CapsuleShape2D_b3050")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=303980106]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=366127775]
+position = Vector2(-1, -6)
+shape = SubResource("CapsuleShape2D_fpuwb")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

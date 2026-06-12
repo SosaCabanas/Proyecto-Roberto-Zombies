@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://d3yjhpnei4fa4"]
+
+[ext_resource type="Texture2D" uid="uid://u0q58pyj6mf7" path="res://imagenes/fondos/zombies_seamless.png" id="1_q3pb6"]
+
+[node name="Node2D" type="Node2D" unique_id=1756208926]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1312213165]
+offset_right = 2560.0
+offset_bottom = 1440.0
+texture = ExtResource("1_q3pb6")
+
+[node name="btnInicio" type="Button" parent="." unique_id=2080002672]
+offset_left = 93.0
+offset_top = 345.0
+offset_right = 465.0
+offset_bottom = 488.0
+theme_override_font_sizes/font_size = 99
+text = "Inicio"
+
+[node name="btnSalida" type="Button" parent="." unique_id=1979164721]
+offset_left = 717.0
+offset_top = 345.0
+offset_right = 852.0
+offset_bottom = 436.0
+scale = Vector2(2.799696, 1.6206058)
+theme_override_font_sizes/font_size = 60
+text = "Salir"
+
+[node name="Label" type="Label" parent="." unique_id=1697660469]
+offset_left = 3.0
+offset_top = 180.0
+offset_right = 1152.0
+offset_bottom = 289.0
+theme_override_font_sizes/font_size = 79
+text = "Apocalipsis de Roberto Muñoz"
